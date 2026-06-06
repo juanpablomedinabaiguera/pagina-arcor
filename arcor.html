@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcor TP Integrador Sistemas Productivos</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   VARIABLES Y RESET
+══════════════════════════════════════ */
+:root {
+  --blue:       #2B7FD4;
+  --blue-light: #5AAFF0;
+  --blue-pale:  #E8F4FD;
+  --yellow:     #FFD600;
+  --yellow-pale:#FFFBE6;
+  --green:      #4CAF7D;
+  --green-pale: #E8F7EF;
+  --orange:     #FF8C42;
+  --orange-pale:#FFF0E6;
+  --red:        #E84040;
+  --red-pale:   #FDEDED;
+  --purple:     #8B5CF6;
+  --purple-pale:#F0EBFF;
+  --white:      #FFFFFF;
+  --bg:         #F4F8FF;
+  --text:       #1A2340;
+  --muted:      #6B7A99;
+  --border:     #D8E4F0;
+  --radius:     16px;
+  --shadow:     0 4px 24px rgba(43,127,212,.12);
+  --shadow-lg:  0 8px 40px rgba(43,127,212,.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════
+   HERO / HEADER
+══════════════════════════════════════ */
+.hero {
+  background: linear-gradient(135deg, #1A5FAB 0%, #2B7FD4 45%, #38C6F4 100%);
+  padding: 64px 0 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(255,214,0,.18) 0%, transparent 55%),
+    radial-gradient(circle at 80% 20%, rgba(76,175,125,.15) 0%, transparent 50%);
+}
+
+.hero-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: .12;
+}
+.bubble-1 { width:260px; height:260px; background:var(--yellow); top:-60px; left:-60px; }
+.bubble-2 { width:180px; height:180px; background:var(--green);  bottom:-40px; right:80px; }
+.bubble-3 { width:120px; height:120px; background:white;         top:30px; right:200px; }
+.bubble-4 { width:80px;  height:80px;  background:var(--orange); bottom:40px; left:200px; }
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 2px solid rgba(255,255,255,.4);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: .9;
+  letter-spacing: -2px;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 24px rgba(0,0,0,.18);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.85);
+  font-weight: 500;
+  margin-bottom: 40px;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-tag {
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.35);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 50px;
+  backdrop-filter: blur(6px);
+}
+
+/* ══════════════════════════════════════
+   META BAR (integrantes)
+══════════════════════════════════════ */
+.meta-bar {
+  background: var(--white);
+  border-bottom: 3px solid var(--yellow);
+  padding: 18px 0;
+  box-shadow: 0 2px 16px rgba(43,127,212,.08);
+}
+
+.meta-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+.meta-item {
+  text-align: center;
+}
+
+.meta-item .mi-label {
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.meta-item .mi-val {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.meta-sep {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+}
+
+/* ══════════════════════════════════════
+   WRAPPER
+══════════════════════════════════════ */
+.content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ══════════════════════════════════════
+   SECTION BLOCK
+══════════════════════════════════════ */
+.section-block {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+
+.section-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Colored top strip */
+.section-block::before {
+  content: '';
+  display: block;
+  height: 6px;
+  width: 100%;
+}
+
+.block-blue::before    { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+.block-yellow::before  { background: linear-gradient(90deg, #F0A500, var(--yellow)); }
+.block-green::before   { background: linear-gradient(90deg, var(--green), #7EDBA0); }
+.block-orange::before  { background: linear-gradient(90deg, var(--orange), #FFBB80); }
+.block-red::before     { background: linear-gradient(90deg, var(--red), #FF7070); }
+.block-purple::before  { background: linear-gradient(90deg, var(--purple), #B48AF8); }
+.block-teal::before    { background: linear-gradient(90deg, #00BCD4, #4DD0E1); }
+
+.block-inner {
+  padding: 36px 40px 40px;
+}
+
+/* ══════════════════════════════════════
+   SECTION HEADER
+══════════════════════════════════════ */
+.sec-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.sec-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.icon-blue   { background: var(--blue-pale); }
+.icon-yellow { background: var(--yellow-pale); }
+.icon-green  { background: var(--green-pale); }
+.icon-orange { background: var(--orange-pale); }
+.icon-red    { background: var(--red-pale); }
+.icon-purple { background: var(--purple-pale); }
+.icon-teal   { background: #E0F8FB; }
+
+.sec-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.sec-subtitle {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════
+   BODY TEXT
+══════════════════════════════════════ */
+.body-text {
+  font-size: .95rem;
+  color: #3A4A6A;
+  line-height: 1.75;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════
+   STAT STRIP
+══════════════════════════════════════ */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stat-card {
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.stat-card.blue   { background: var(--blue-pale);   border-color: rgba(43,127,212,.2); }
+.stat-card.yellow { background: var(--yellow-pale); border-color: rgba(255,214,0,.3); }
+.stat-card.green  { background: var(--green-pale);  border-color: rgba(76,175,125,.25); }
+.stat-card.orange { background: var(--orange-pale); border-color: rgba(255,140,66,.25); }
+
+.stat-num {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-card.blue   .stat-num { color: var(--blue); }
+.stat-card.yellow .stat-num { color: #CC9900; }
+.stat-card.green  .stat-num { color: var(--green); }
+.stat-card.orange .stat-num { color: var(--orange); }
+
+.stat-label {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════
+   INFO CARDS GRID
+══════════════════════════════════════ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.info-card {
+  border-radius: 14px;
+  padding: 22px 22px;
+  border: 2px solid transparent;
+}
+
+.info-card.blue   { background: var(--blue-pale);   border-color: rgba(43,127,212,.2); }
+.info-card.yellow { background: var(--yellow-pale); border-color: rgba(255,214,0,.3); }
+.info-card.green  { background: var(--green-pale);  border-color: rgba(76,175,125,.25); }
+.info-card.orange { background: var(--orange-pale); border-color: rgba(255,140,66,.25); }
+.info-card.red    { background: var(--red-pale);    border-color: rgba(232,64,64,.2); }
+.info-card.purple { background: var(--purple-pale); border-color: rgba(139,92,246,.2); }
+.info-card.teal   { background: #E0F8FB;            border-color: rgba(0,188,212,.25); }
+
+.card-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+
+.card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  font-size: .86rem;
+  color: #3A4A6A;
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════
+   QUOTE / HIGHLIGHT BLOCK
+══════════════════════════════════════ */
+.quote-block {
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  position: relative;
+}
+
+.quote-block.blue   { background: var(--blue-pale);   border-left: 5px solid var(--blue); }
+.quote-block.yellow { background: var(--yellow-pale); border-left: 5px solid var(--yellow); }
+.quote-block.green  { background: var(--green-pale);  border-left: 5px solid var(--green); }
+
+.quote-label {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.quote-text {
+  font-size: .93rem;
+  font-style: italic;
+  color: #2A3A5A;
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════
+   ORG TREE
+══════════════════════════════════════ */
+.org-tree {
+  background: #F0F6FF;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  font-family: 'Courier New', monospace;
+  font-size: .85rem;
+  line-height: 2;
+  color: var(--text);
+  margin-top: 20px;
+}
+
+.org-root   { color: var(--blue); font-weight: 700; font-size: .9rem; }
+.org-branch { color: var(--green); font-weight: 700; }
+.org-leaf   { color: var(--muted); }
+
+/* ══════════════════════════════════════
+   PILL TAGS
+══════════════════════════════════════ */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pill {
+  display: inline-block;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 5px 16px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+}
+
+.pill.blue   { background: var(--blue-pale);   border-color: rgba(43,127,212,.35);   color: var(--blue); }
+.pill.yellow { background: var(--yellow-pale); border-color: rgba(255,214,0,.5);     color: #9A7000; }
+.pill.green  { background: var(--green-pale);  border-color: rgba(76,175,125,.35);   color: #2E7D5A; }
+.pill.orange { background: var(--orange-pale); border-color: rgba(255,140,66,.35);   color: #C05A00; }
+.pill.red    { background: var(--red-pale);    border-color: rgba(232,64,64,.3);     color: var(--red); }
+.pill.purple { background: var(--purple-pale); border-color: rgba(139,92,246,.3);    color: var(--purple); }
+.pill.teal   { background: #E0F8FB;            border-color: rgba(0,188,212,.35);    color: #007A8A; }
+
+/* ══════════════════════════════════════
+   CHALLENGE / DESAFÍO BLOCK
+══════════════════════════════════════ */
+.challenge {
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-top: 16px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.challenge.yellow { background: var(--yellow-pale); border: 2px solid rgba(255,214,0,.4); }
+.challenge.blue   { background: var(--blue-pale);   border: 2px solid rgba(43,127,212,.2); }
+
+.ch-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+
+.ch-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.challenge p { font-size: .86rem; color: #3A4A6A; line-height: 1.65; }
+
+/* ══════════════════════════════════════
+   FUTURE ITEMS (Mejoras)
+══════════════════════════════════════ */
+.future-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.future-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: #F4F8FF;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 22px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.future-item:hover {
+  transform: translateX(6px);
+  box-shadow: var(--shadow);
+}
+
+.fi-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fi-icon.blue   { background: var(--blue-pale); }
+.fi-icon.green  { background: var(--green-pale); }
+.fi-icon.yellow { background: var(--yellow-pale); }
+.fi-icon.orange { background: var(--orange-pale); }
+.fi-icon.purple { background: var(--purple-pale); }
+
+.fi-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.future-item p { font-size: .84rem; color: #4A5A7A; line-height: 1.6; }
+
+/* ══════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════ */
+.divider {
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 24px 0;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.footer {
+  background: linear-gradient(135deg, #1A5FAB 0%, #2B7FD4 100%);
+  color: rgba(255,255,255,.85);
+  text-align: center;
+  padding: 40px 24px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.footer .f-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--yellow);
+  letter-spacing: -1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ══════════════════════════════════════
+   STICKY TOC
+══════════════════════════════════════ */
+.toc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.95);
+  border-bottom: 2px solid var(--border);
+  backdrop-filter: blur(10px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.toc-bar::-webkit-scrollbar { display: none; }
+
+.toc-inner {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.toc-btn {
+  white-space: nowrap;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all .2s;
+  background: transparent;
+  color: var(--muted);
+}
+
+.toc-btn:hover { background: var(--blue-pale); color: var(--blue); }
+.toc-btn.active { color: #fff; }
+
+.toc-btn.tb-blue   { background: var(--blue);   color:#fff; }
+.toc-btn.tb-yellow { background: #E0A800;        color:#fff; }
+.toc-btn.tb-green  { background: var(--green);   color:#fff; }
+.toc-btn.tb-orange { background: var(--orange);  color:#fff; }
+.toc-btn.tb-red    { background: var(--red);     color:#fff; }
+.toc-btn.tb-purple { background: var(--purple);  color:#fff; }
+.toc-btn.tb-teal   { background: #00BCD4;        color:#fff; }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 600px) {
+  .block-inner { padding: 24px 20px 28px; }
+  .cards-grid  { grid-template-columns: 1fr; }
+  .stat-strip  { grid-template-columns: 1fr 1fr; }
+  .hero h1     { font-size: 4.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bubbles">
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+    <div class="bubble bubble-3"></div>
+    <div class="bubble bubble-4"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge">TP Integrador · Sistemas Productivos · 6° A</div>
+    <h1>ARCOR</h1>
+    <p class="hero-sub">Análisis integral del sistema productivo, logístico y organizacional de la empresa más grande de golosinas de América Latina</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🏭 Industrial</span>
+      <span class="hero-tag">🌎 Multinacional</span>
+      <span class="hero-tag">🍬 Golosinas</span>
+      <span class="hero-tag">📦 Packaging</span>
+      <span class="hero-tag">🌾 Agronegocios</span>
+    </div>
+  </div>
+</header>
+
+<!-- META BAR -->
+<div class="meta-bar">
+  <div class="meta-inner">
+    <div class="meta-item">
+      <span class="mi-label">Integrantes</span>
+      <span class="mi-val">Juan Pablo Medina Baiguera · Juan Francisco. Marchesi · Rodrigo Rey</span>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <span class="mi-label">Profesora</span>
+      <span class="mi-val">Mariana Sarranz</span>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <span class="mi-label">Fecha</span>
+      <span class="mi-val">16 de junio</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <button class="toc-btn" onclick="scrollTo_('#historia')">🏛 Historia</button>
+    <button class="toc-btn" onclick="scrollTo_('#divisiones')">📊 Divisiones</button>
+    <button class="toc-btn" onclick="scrollTo_('#organizacion')">🏢 Organización</button>
+    <button class="toc-btn" onclick="scrollTo_('#estructura')">🗂 Estructura</button>
+    <button class="toc-btn" onclick="scrollTo_('#produccion')">⚙️ Producción</button>
+    <button class="toc-btn" onclick="scrollTo_('#logistica')">🚚 Logística</button>
+    <button class="toc-btn" onclick="scrollTo_('#competitivas')">🏆 Ventajas</button>
+    <button class="toc-btn" onclick="scrollTo_('#desafios')">⚡ Desafíos</button>
+    <button class="toc-btn" onclick="scrollTo_('#mejoras')">🚀 Mejoras</button>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="content-wrapper">
+
+  <!-- ════════ 1. HISTORIA ════════ -->
+  <div class="section-block block-blue" id="historia">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-blue">🏛</div>
+        <div>
+          <div class="sec-title">Historia y Origen</div>
+          <div class="sec-subtitle">Fundación · 1951 · Arroyito, Córdoba</div>
+        </div>
+      </div>
+
+      <p class="body-text">Arcor fue fundada el <strong>5 de julio de 1951</strong> en <strong>Arroyito, Córdoba</strong>, por <strong>Fulvio Pagani y socios</strong>. Su nombre combina "Ar" (Arroyito) y "Cor" (Córdoba), como símbolo de su identidad regional. Hoy es el <strong>mayor fabricante de caramelos del mundo</strong> y una de las empresas de alimentos más importantes de América Latina.</p>
+
+      <div class="stat-strip" style="margin-top:24px">
+        <div class="stat-card blue">
+          <span class="stat-num">1951</span>
+          <span class="stat-label">Año de fundación</span>
+        </div>
+        <div class="stat-card yellow">
+          <span class="stat-num">45+</span>
+          <span class="stat-label">Plantas industriales</span>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-num">21.000</span>
+          <span class="stat-label">Empleados</span>
+        </div>
+        <div class="stat-card orange">
+          <span class="stat-num">120</span>
+          <span class="stat-label">Países con marcas</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="body-text">Tiene presencia fuerte en <strong>Argentina, Brasil, Chile, Perú, México, Bolivia, Uruguay y Paraguay</strong>, y más recientemente inauguró su primera planta en <strong>África (Angola)</strong> con tecnología de vanguardia. Cuenta con oficinas comerciales en 4 continentes.</p>
+    </div>
+  </div>
+
+  <!-- ════════ 2. DIVISIONES ════════ -->
+  <div class="section-block block-yellow" id="divisiones">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-yellow">📊</div>
+        <div>
+          <div class="sec-title">Divisiones de Negocio</div>
+          <div class="sec-subtitle">Alimentos · Agronegocios · Packaging</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card blue">
+          <span class="card-icon">🍫</span>
+          <div class="card-title">Alimentos de Consumo Masivo</div>
+          <p>Golosinas, chocolates, galletas, alfajores, cereales, conservas, helados y snacks. Es el núcleo histórico de la empresa. Cuenta con <strong>504 productos sin TACC</strong>, siendo la empresa argentina con más oferta en esa categoría.</p>
+        </div>
+        <div class="info-card green">
+          <span class="card-icon">🌾</span>
+          <div class="card-title">Agronegocios</div>
+          <p>Agrega valor a los procesos agroindustriales para brindar soluciones a distintas industrias, asegurando que los mejores ingredientes del campo lleguen a los productos finales.</p>
+        </div>
+        <div class="info-card orange">
+          <span class="card-icon">📦</span>
+          <div class="card-title">Packaging</div>
+          <p>Opera a través de <strong>Cartocor</strong> y <strong>Converflex</strong>. Lidera el mercado de cartón, papel y flexibles en Argentina con fuerte presencia regional.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="quote-block yellow">
+        <span class="quote-label">Misión</span>
+        <p class="quote-text">"Dar a las personas de todo el mundo la oportunidad de gratificarse con productos de calidad a un precio justo creando valor para nuestros accionistas, colaboradores, clientes, comunidad, proveedores y medio ambiente."</p>
+      </div>
+
+      <div class="quote-block green">
+        <span class="quote-label">Visión</span>
+        <p class="quote-text">"Ser la empresa N° 1 de golosinas y galletas de Latinoamérica y consolidar nuestra participación en el mercado internacional."</p>
+      </div>
+
+      <p class="body-text" style="margin-top:20px">Arcor responde a dos grandes necesidades: la <strong>alimentación placentera y accesible</strong> (golosinas a precios justos) y los <strong>alimentos saludables</strong>, con productos sin TACC, reducción de sodio y eliminación de grasas trans.</p>
+    </div>
+  </div>
+
+  <!-- ════════ 3. TIPO DE ORGANIZACIÓN ════════ -->
+  <div class="section-block block-green" id="organizacion">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-green">🏢</div>
+        <div>
+          <div class="sec-title">Tipo de Organización</div>
+          <div class="sec-subtitle">Industrial · Privada · Multinacional · Gran empresa</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card blue">
+          <span class="card-icon">🏭</span>
+          <div class="card-title">Industrial</div>
+          <p>Fabrica productos físicos: alimentos y empaques en plantas altamente automatizadas.</p>
+        </div>
+        <div class="info-card yellow">
+          <span class="card-icon">🔒</span>
+          <div class="card-title">Privada</div>
+          <p>Capital familiar y accionistas privados. No cotiza en bolsa como empresa pública.</p>
+        </div>
+        <div class="info-card orange">
+          <span class="card-icon">🌎</span>
+          <div class="card-title">Multinacional</div>
+          <p>Opera en más de 100 países con plantas en varios continentes, incluyendo su reciente expansión en África.</p>
+        </div>
+        <div class="info-card green">
+          <span class="card-icon">🏗</span>
+          <div class="card-title">Gran Empresa</div>
+          <p>Más de 45 plantas industriales, 21.000 empleados y una producción de <strong>3 millones de kg diarios</strong>.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="body-text">En materia de salud, Arcor ofrece la mayor cantidad de productos sin TACC de Argentina:</p>
+      <div class="pills">
+        <span class="pill green">504 productos sin TACC</span>
+        <span class="pill blue">Reducción de sodio</span>
+        <span class="pill orange">Sin grasas trans</span>
+        <span class="pill yellow">Snacks porciones individuales</span>
+        <span class="pill teal">Mayor oferta Argentina</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ 4. ESTRUCTURA ════════ -->
+  <div class="section-block block-orange" id="estructura">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-orange">🗂</div>
+        <div>
+          <div class="sec-title">Estructura Organizacional</div>
+          <div class="sec-subtitle">Directorio · Gerencias · Divisiones funcionales</div>
+        </div>
+      </div>
+
+      <p class="body-text">El <strong>Directorio</strong> es el máximo órgano de administración. De él se desprenden <strong>12 Gerencias Generales</strong> según distintos negocios y regiones. La empresa tiene <strong>10 divisiones de Negocios</strong> y <strong>10 divisiones Funcionales</strong> que reportan a la Dirección Ejecutiva.</p>
+
+      <div class="org-tree">
+        <div class="org-root">DIRECTORIO</div>
+        <div>&nbsp;&nbsp;└── <span class="org-branch">Dirección Ejecutiva</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. Gral. Consumo Masivo</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. Gral. Packaging</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. Gral. Agronegocios</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. de Producción</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. de Logística y Distribución</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. Comercial</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. de Compras</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="org-leaf">Ger. de RRHH</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="org-leaf">Ger. de Finanzas</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="cards-grid">
+        <div class="info-card blue">
+          <span class="card-icon">⚙️</span>
+          <div class="card-title">Producción</div>
+          <p>Elabora los productos en las distintas plantas fabriles con líneas automatizadas de caramelos, chocolates, galletas, conservas y empaques.</p>
+        </div>
+        <div class="info-card green">
+          <span class="card-icon">🚚</span>
+          <div class="card-title">Logística</div>
+          <p>Coordina transporte y distribución desde las plantas. Llega a más de <strong>250.000 puntos de venta</strong> en Argentina con distribuidores exclusivos.</p>
+        </div>
+        <div class="info-card yellow">
+          <span class="card-icon">📈</span>
+          <div class="card-title">Comercialización</div>
+          <p>Gestiona ventas nacionales e internacionales, marketing de marcas y presencia en más de 100 países.</p>
+        </div>
+        <div class="info-card orange">
+          <span class="card-icon">🛒</span>
+          <div class="card-title">Compras</div>
+          <p>Abastece las plantas de materias primas (azúcar, cacao, glucosa, frutas) y materiales de empaque.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ 5. SISTEMA PRODUCTIVO ════════ -->
+  <div class="section-block block-purple" id="produccion">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-purple">⚙️</div>
+        <div>
+          <div class="sec-title">Sistema Productivo</div>
+          <div class="sec-subtitle">Tipo de producción · Layout · Tecnología 4.0</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card blue">
+          <span class="card-icon">🔄</span>
+          <div class="card-title">Producción Continua / En Serie</div>
+          <p>Arcor fabrica enormes volúmenes de productos estandarizados (caramelos, galletas, chocolates) de forma ininterrumpida. <strong>Es el mayor fabricante de caramelos del mundo.</strong></p>
+        </div>
+        <div class="info-card purple">
+          <span class="card-icon">📋</span>
+          <div class="card-title">Producción por Lotes</div>
+          <p>Para líneas con mayor variedad: distintos sabores, formatos estacionales y productos especiales.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="body-text">El proceso comienza con la <strong>recepción de materias primas</strong> (azúcar, glucosa, cacao, leche) en las plantas. Luego se mezclan, cocinan y moldean según el producto. La plataforma <strong>"Universo Arcor"</strong> permite conocer estos procesos en 360 grados.</p>
+
+      <div class="divider"></div>
+
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px,1fr))">
+        <div class="info-card green">
+          <span class="card-icon">📐</span>
+          <div class="card-title">Layout en Línea</div>
+          <p>Las líneas de producción continua están organizadas en secuencia lógica de operaciones, optimizando el flujo de materiales.</p>
+        </div>
+        <div class="info-card teal">
+          <span class="card-icon">🏗</span>
+          <div class="card-title">Layout por Procesos</div>
+          <p>Para plantas con múltiples productos, hay naves separadas por tipo de proceso dentro de un mismo complejo industrial.</p>
+        </div>
+        <div class="info-card orange">
+          <span class="card-icon">🤖</span>
+          <div class="card-title">Tecnología 4.0</div>
+          <p>Sensores inteligentes, análisis de datos en tiempo real y sistemas de monitoreo que optimizan el consumo energético y mejoran la eficiencia.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="body-text" style="margin-bottom:12px"><strong>Novedades recientes (2024–2025):</strong></p>
+      <div class="pills">
+        <span class="pill blue">🌐 Universo Arcor (metaverso)</span>
+        <span class="pill green">♻️ Biomateriales compostables</span>
+        <span class="pill orange">🌍 Planta en Angola</span>
+        <span class="pill yellow">🏅 Premio Arcor a la Innovación</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ 6. LOGÍSTICA ════════ -->
+  <div class="section-block block-teal" id="logistica">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-teal">🚚</div>
+        <div>
+          <div class="sec-title">Logística y Almacenamiento</div>
+          <div class="sec-subtitle">Distribución · Almacenes · Sistema de Gestión</div>
+        </div>
+      </div>
+
+      <p class="body-text">La logística de Arcor está integrada por <strong>distribuidores exclusivos</strong> con relación de largo plazo, llegando a más de <strong>250.000 puntos de venta en Argentina</strong>. Esto constituye una importante barrera de entrada para nuevos competidores.</p>
+
+      <div class="stat-strip" style="margin:20px 0">
+        <div class="stat-card blue">
+          <span class="stat-num">250K+</span>
+          <span class="stat-label">Puntos de venta AR</span>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-num">120+</span>
+          <span class="stat-label">Países exportación</span>
+        </div>
+        <div class="stat-card yellow">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Continentes (oficinas)</span>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card blue">
+          <span class="card-icon">🏪</span>
+          <div class="card-title">Almacenes Propios</div>
+          <p>En los complejos industriales para materias primas y producto terminado.</p>
+        </div>
+        <div class="info-card green">
+          <span class="card-icon">📍</span>
+          <div class="card-title">Centros de Distribución</div>
+          <p>Regionales en Argentina y en cada país donde opera, optimizando tiempos de entrega.</p>
+        </div>
+        <div class="info-card teal">
+          <span class="card-icon">❄️</span>
+          <div class="card-title">Cámaras de Frío</div>
+          <p>Para helados y alimentos que requieren cadena de frío ininterrumpida.</p>
+        </div>
+        <div class="info-card purple">
+          <span class="card-icon">💻</span>
+          <div class="card-title">ERP + SGI</div>
+          <p>Control de inventarios en tiempo real, trazabilidad total y análisis de datos para evitar quiebres de stock y excedentes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ 7. VENTAJAS COMPETITIVAS ════════ -->
+  <div class="section-block block-green" id="competitivas">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-green">🏆</div>
+        <div>
+          <div class="sec-title">Ventajas Competitivas</div>
+          <div class="sec-subtitle">Integración vertical · Escala · Distribución</div>
+        </div>
+      </div>
+
+      <p class="body-text">Desde los años 70, Arcor construyó plantas para fabricar sus propios insumos, envases e incluso generar energía. La <strong>integración vertical total</strong> es el pilar que hace posible su ventaja de costos y calidad.</p>
+
+      <div class="cards-grid" style="margin-top:20px">
+        <div class="info-card blue">
+          <span class="card-icon">🔗</span>
+          <div class="card-title">Integración Vertical</div>
+          <p>Produce internamente gran parte de sus insumos (azúcar, envases, energía), eliminando intermediarios y controlando costos y calidad.</p>
+        </div>
+        <div class="info-card yellow">
+          <span class="card-icon">📊</span>
+          <div class="card-title">Escala Masiva</div>
+          <p>Producir 3 millones de kg diarios reduce drásticamente el costo unitario, haciendo sus precios imbatibles en el mercado masivo.</p>
+        </div>
+        <div class="info-card orange">
+          <span class="card-icon">🤖</span>
+          <div class="card-title">Automatización</div>
+          <p>Líneas de producción altamente automatizadas con tecnología 4.0, sensores inteligentes y control digital.</p>
+        </div>
+        <div class="info-card green">
+          <span class="card-icon">🗺️</span>
+          <div class="card-title">Descentralización Geográfica</div>
+          <p>Plantas cercanas a los mercados de consumo que reducen tiempos y costos. Red de distribuidores exclusivos como barrera de entrada.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="body-text">Arcor es el exportador <strong>N°1 de golosinas de Argentina, Chile y Perú</strong>. Sus marcas (Bon o Bon, Bagley, Arcor) tienen fuerte reconocimiento en toda América Latina.</p>
+    </div>
+  </div>
+
+  <!-- ════════ 8. DESAFÍOS ════════ -->
+  <div class="section-block block-red" id="desafios">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-red">⚡</div>
+        <div>
+          <div class="sec-title">Desafíos Históricos</div>
+          <div class="sec-subtitle">Crisis 2001 · Pandemia COVID-19</div>
+        </div>
+      </div>
+
+      <p class="body-text">Arcor supo navegar dos crisis mayores que pusieron a prueba su cadena productiva y logística:</p>
+
+      <div class="challenge yellow" style="margin-top:20px">
+        <div class="ch-icon">🇦🇷</div>
+        <div>
+          <div class="ch-title">Crisis económica argentina 2001–2002</div>
+          <p>Generó una ruptura de la cadena de suministros y una fuerte caída del consumo interno. <strong>La respuesta:</strong> profundizar la internacionalización y diversificación de mercados, apostando por la integración vertical para controlar su propia cadena productiva —desde envases hasta logística— ganando agilidad para adaptarse a contextos económicos cambiantes.</p>
+        </div>
+      </div>
+
+      <div class="challenge blue" style="margin-top:12px">
+        <div class="ch-icon">🦠</div>
+        <div>
+          <div class="ch-title">Pandemia COVID-19 (2020)</div>
+          <p>Obligó a reorganizar rutas logísticas e implementar protocolos sanitarios estrictos en todas las plantas de producción a nivel regional e internacional, manteniendo la continuidad operativa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ 9. MEJORAS FUTURAS ════════ -->
+  <div class="section-block block-blue" id="mejoras">
+    <div class="block-inner">
+      <div class="sec-header">
+        <div class="sec-icon icon-blue">🚀</div>
+        <div>
+          <div class="sec-title">Propuestas de Mejora Futura</div>
+          <div class="sec-subtitle">Producción · Logística · Sustentabilidad · Tecnología</div>
+        </div>
+      </div>
+
+      <div class="future-list">
+        <div class="future-item">
+          <div class="fi-icon blue">🤖</div>
+          <div>
+            <div class="fi-title">Mantenimiento Predictivo con IA</div>
+            <p>Implementar inteligencia artificial para predecir fallas en maquinaria antes de que ocurran, reduciendo paradas no planificadas y optimizando la vida útil de los equipos.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <div class="fi-icon green">📡</div>
+          <div>
+            <div class="fi-title">Rastreo GPS en Tiempo Real</div>
+            <p>Incorporar sistemas de rastreo GPS en toda la flota de distribución, optimizando rutas y reduciendo tiempos de entrega a los más de 250.000 puntos de venta.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <div class="fi-icon yellow">♻️</div>
+          <div>
+            <div class="fi-title">Envases 100% Reciclables o Compostables</div>
+            <p>Avanzar hacia packaging sustentable en toda la línea de productos, complementando las iniciativas ya existentes con biomateriales a base de micelio.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <div class="fi-icon orange">🏷️</div>
+          <div>
+            <div class="fi-title">Trazabilidad RFID Total</div>
+            <p>Expandir el uso de tecnología RFID para lograr trazabilidad completa del producto, desde la materia prima hasta la góndola del supermercado.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <div class="fi-icon purple">🏗</div>
+          <div>
+            <div class="fi-title">Almacenes Automatizados con Robots (AS/RS)</div>
+            <p>Implementar sistemas de almacenamiento y recuperación automatizados para reducir errores humanos, acelerar despachos y optimizar el uso del espacio físico.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content-wrapper -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span class="f-logo">ARCOR</span>
+  <p>TP Integrador · Sistemas de Producción · 6° A · 2025</p>
+  <p style="margin-top:6px; opacity:.7">J.P. Medina Baiguera · J.F. Marchesi · Rodrigo Rey · Prof. Mariana Sarranz</p>
+</footer>
+
+<script>
+// Scroll to section
+function scrollTo_(id) {
+  const el = document.querySelector(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Intersection observer for fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.section-block').forEach(b => observer.observe(b));
+
+// TOC active highlight on scroll
+const sections = ['#historia','#divisiones','#organizacion','#estructura','#produccion','#logistica','#competitivas','#desafios','#mejoras'];
+const tocBtns  = document.querySelectorAll('.toc-btn');
+
+const tocObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = '#' + e.target.id;
+      const idx = sections.indexOf(id);
+      tocBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => {
+  const el = document.querySelector(s);
+  if (el) tocObs.observe(el);
+});
+</script>
+</body>
+</html>
